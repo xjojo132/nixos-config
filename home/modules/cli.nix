@@ -15,7 +15,6 @@
     fastfetch
     yazi
     lazygit
-    zoxide
     ripgrep
     tldr
     atuin

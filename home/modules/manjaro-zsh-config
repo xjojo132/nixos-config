@@ -62,8 +62,9 @@ alias free='free -m'                                            # Show sizes in 
 alias gitu='git add . && git commit && git push'
 
 # Theming section  
-autoload -U compinit colors zcalc
-compinit -d
+# No compinit here: home-manager already runs it, and a second run reloads
+# .zcompdump, dropping completions registered in between (e.g. zoxide's `z`).
+autoload -U colors zcalc
 colors
 
 # Color man pages

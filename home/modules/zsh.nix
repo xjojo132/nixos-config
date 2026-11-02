@@ -4,6 +4,7 @@
   ...
 }: {
   programs.starship.enable = true;
+  programs.zoxide.enable = true;
   programs.zsh = {
     enable = true;
 
@@ -27,7 +28,7 @@
     initContent = builtins.readFile ./manjaro-zsh-config;
 
     # Homebrew (macOS only) — replaces the old ~/.zprofile `brew shellenv` line.
-    profileExtra = lib.mkIf pkgs.stdenv.isDarwin ''
+    profileExtra = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin ''
       eval "$(/opt/homebrew/bin/brew shellenv)"
     '';
   };
@@ -40,13 +41,13 @@
       "$HOME/.cargo/bin"
     ]
     ++ (
-      if pkgs.stdenv.isDarwin
+      if pkgs.stdenv.hostPlatform.isDarwin
       then ["$HOME/Library/pnpm/bin"]
       else ["$HOME/.local/share/pnpm"]
     );
 
   home.sessionVariables.PNPM_HOME =
-    if pkgs.stdenv.isDarwin
+    if pkgs.stdenv.hostPlatform.isDarwin
     then "$HOME/Library/pnpm"
     else "$HOME/.local/share/pnpm";
 }

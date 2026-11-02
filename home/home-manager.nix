@@ -53,7 +53,7 @@
   # homeConfigurations output rather than nixosConfigurations.xander.
   programs.zsh.shellAliases = let
     switch = "home-manager switch --flake '.#${
-      if pkgs.stdenv.isDarwin
+      if pkgs.stdenv.hostPlatform.isDarwin
       then "xander@mac"
       else "xander@linux"
     }'";
