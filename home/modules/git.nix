@@ -9,6 +9,8 @@
       push.autoSetupRemote = true;
       core.editor = "hx";
       stash.showIncludeUntracked = true;
+      # Rebasing the top of a PR stack also moves the branches in between.
+      rebase.updateRefs = true;
     };
 
     # Your aliases

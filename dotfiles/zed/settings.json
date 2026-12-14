@@ -66,8 +66,9 @@
   "agent_servers": {
     "claude-acp": {
       "default_config_options": {
+        "agent": "default",
         "model": "opus[1m]",
-        "mode": "default",
+        "mode": "plan",
         "fast": false,
         "effort": "max",
       },
@@ -118,8 +119,16 @@
     },
   },
   "agent": {
+    "flexible": true,
+    "notify_when_agent_waiting": "always",
+    "threads_sidebar": {
+      "auto_open": false
+    },
+    "auto_compact": {
+      "threshold": "50%"
+    },
     "show_turn_stats": true,
-    "dock": "right",
+    "dock": "bottom",
     "single_file_review": true,
     "default_profile": "ask",
     "default_model": {
@@ -145,6 +154,9 @@
     "coloring": "indent_aware",
   },
   "edit_predictions": {
+    "zed": {
+      "prediction_debounce": 300
+    },
     "allow_data_collection": "no",
     "disabled_globs": [],
     "mode": "subtle",
@@ -193,6 +205,10 @@
   },
   "max_tabs": 15,
   "git": {
+    "date_format": "locale",
+    "auto_fetch": {
+      "enabled": false
+    },
     "diff_base": "head",
     "inline_blame": {
       "show_commit_summary": false,
@@ -212,6 +228,7 @@
     "git_status": true,
   },
   "terminal": {
+    "shell": "system",
     "copy_on_select": true,
     "font_size": 15.0,
     "cursor_shape": "bar",
@@ -220,6 +237,7 @@
   "inlay_hints": {
     "enabled": true,
     "show_background": true,
+    "show_type_hints": false,
   },
   "file_types": {
     "Helm": [
